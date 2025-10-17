@@ -67,109 +67,123 @@ export default function ForumPage({ user, onLogout }) {
         if (result && result.success) {
             setReplyingToPostId(null);
             setReplyContent('');
-            loadPosts();
+            loadPosts(); 
         } else {
             alert("Failed to post reply.");
         }
     };
 
     return (
-        <div className="p-4 sm:p-6 bg-gray-50 min-h-screen">
-            <div className="max-w-4xl mx-auto">
-                <div className="flex justify-between items-center mb-6">
-                    <h1 className="text-4xl font-bold text-gray-800">Forum Feed</h1>
+        <div className="bg-slate-50 min-h-screen">
+            <div className="max-w-3xl mx-auto p-4 sm:p-6">
+                <header className="flex justify-between items-center mb-8">
+                    <h1 className="text-4xl font-bold text-slate-800">Forum Feed</h1>
                     <div className="text-right">
-                        <p className="font-semibold text-gray-700">Welcome, @{user.username}</p>
-                        <button onClick={onLogout} className="text-sm text-red-500 hover:underline">Logout</button>
+                        <p className="font-semibold text-slate-700">Welcome, <span className="text-indigo-600">@{user.username}</span></p>
+                        <button onClick={onLogout} className="text-sm text-slate-500 hover:text-red-600 hover:underline transition-colors">Logout</button>
                     </div>
-                </div>
+                </header>
 
-                <div className="mb-6 bg-white p-4 shadow-md rounded-lg">
+                <div className="mb-8 bg-white p-5 shadow-lg rounded-xl">
+                    <h2 className="font-bold text-slate-700 mb-2">Create a new post</h2>
                     <textarea
-                        className="border w-full p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                        className="border border-slate-200 w-full p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
                         rows="3"
-                        placeholder="What's on your mind?"
+                        placeholder={`What's on your mind, @${user.username}?`}
                         value={newPost}
                         onChange={(e) => setNewPost(e.target.value)}
                     />
-                    <button
-                        onClick={handlePost}
-                        disabled={isPosting || !newPost.trim()}
-                        className="bg-blue-600 text-white px-5 py-2 mt-2 rounded-lg hover:bg-blue-700 transition-colors disabled:bg-blue-300"
-                    >
-                        {isPosting ? 'Posting...' : 'Post'}
-                    </button>
+                    <div className="text-right">
+                        <button
+                            onClick={handlePost}
+                            disabled={isPosting || !newPost.trim()}
+                            className="bg-indigo-600 text-white px-5 py-2 mt-3 rounded-lg hover:bg-indigo-700 transition-all transform hover:scale-105 disabled:opacity-50 disabled:scale-100"
+                        >
+                            {isPosting ? 'Posting...' : 'Post'}
+                        </button>
+                    </div>
                 </div>
                 
                 {isLoading ? <Spinner /> : (
-                    <div className="space-y-4">
+                    <div className="space-y-6">
                         {posts.length > 0 ? posts.map((post) => (
-                            <div key={post.id} className="bg-white p-5 shadow-md rounded-lg">
+                            <article key={post.id} className="bg-white p-6 shadow-lg rounded-xl transition-all hover:shadow-xl hover:-translate-y-1">
                                 <div className="flex justify-between items-start">
                                     <div>
-                                        <p className="font-bold text-lg text-blue-700">@{post.user}</p>
-                                        <p className="text-gray-800 mt-2 text-lg whitespace-pre-wrap">{post.post}</p>
+                                        <p className="font-bold text-lg text-indigo-700">@{post.user}</p>
+                                        <p className="text-slate-800 mt-2 text-lg leading-relaxed whitespace-pre-wrap">{post.post}</p>
                                     </div>
                                     {user.id === post.uid && (
-                                        <button onClick={() => handleDeletePost(post.id)} className="text-red-500 hover:text-red-700 text-sm">Delete</button>
+                                        <button onClick={() => handleDeletePost(post.id)} className="text-slate-400 hover:text-red-600 text-sm font-semibold transition-colors">Delete</button>
                                     )}
                                 </div>
 
-                                <div className="mt-4 pt-4 border-t border-gray-200">
-                                    <h3 className="text-sm font-semibold text-gray-600 mb-2">Replies</h3>
-                                    {/* FIX #1: The array is named 'reply' */}
+                                <div className="mt-4 pt-4 border-t border-slate-200">
+                                    <h3 className="text-sm font-bold text-slate-600 mb-3">Replies</h3>
                                     {post.reply && post.reply.length > 0 ? (
-                                        <div className="space-y-3">
+                                        <div className="space-y-4">
                                             {post.reply.map(reply => (
-                                                <div key={reply.id} className="ml-5 p-3 bg-gray-50 rounded-md border-l-2 border-gray-300">
+                                                <div key={reply.id} className="ml-4 pl-4 border-l-2 border-slate-200">
                                                     <div className="flex justify-between items-start">
                                                         <div>
-                                                            <p className="font-semibold text-sm text-gray-800">@{reply.user}</p>
-                                                            {/* The reply text is in a field also named 'reply' */}
-                                                            <p className="text-gray-700">{reply.reply}</p>
+                                                            <p className="font-semibold text-sm text-slate-800">@{reply.user}</p>
+                                                            <p className="text-slate-600">{reply.reply}</p>
                                                         </div>
-                                                        {/* FIX #2: The user ID in a reply is 'uid' */}
                                                         {user.id === reply.uid && (
-                                                            <button onClick={() => handleDeleteReply(reply.id)} className="text-red-500 hover:text-red-700 text-xs">Delete</button>
+                                                            <button onClick={() => handleDeleteReply(reply.id)} className="text-slate-400 hover:text-red-600 text-xs font-semibold transition-colors">Delete</button>
                                                         )}
                                                     </div>
                                                 </div>
                                             ))}
                                         </div>
                                     ) : (
-                                        <p className="text-xs text-gray-500 ml-5">No replies yet.</p>
+                                        <p className="text-xs text-slate-500 ml-4">No replies yet.</p>
                                     )}
                                     
-                                    <div className="mt-4 ml-5">
+                                    <div className="mt-4 ml-4">
                                         {replyingToPostId === post.id ? (
                                             <div>
                                                 <textarea
-                                                    className="border w-full p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 transition"
+                                                    className="border border-slate-200 w-full p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
                                                     rows="2"
                                                     placeholder={`Replying to @${post.user}...`}
                                                     value={replyContent}
                                                     onChange={(e) => setReplyContent(e.target.value)}
                                                 />
                                                 <div className="flex justify-end gap-2 mt-2">
-                                                    <button onClick={() => setReplyingToPostId(null)} className="bg-gray-200 text-gray-700 px-3 py-1 rounded-md hover:bg-gray-300 text-sm">Cancel</button>
-                                                    <button onClick={() => handleReplySubmit(post.id)} className="bg-green-600 text-white px-3 py-1 rounded-md hover:bg-green-700 text-sm disabled:bg-green-300" disabled={!replyContent.trim()}>Submit</button>
+                                                    <button onClick={() => setReplyingToPostId(null)} className="bg-slate-200 text-slate-700 px-3 py-1 rounded-md hover:bg-slate-300 text-sm font-semibold">Cancel</button>
+                                                    <button onClick={() => handleReplySubmit(post.id)} className="bg-teal-600 text-white px-3 py-1 rounded-md hover:bg-teal-700 text-sm font-semibold disabled:opacity-50" disabled={!replyContent.trim()}>Submit</button>
                                                 </div>
                                             </div>
                                         ) : (
-                                            <button onClick={() => { setReplyingToPostId(post.id); setReplyContent(''); }} className="text-sm text-blue-600 hover:underline">
+                                            <button onClick={() => { setReplyingToPostId(post.id); setReplyContent(''); }} className="text-sm font-semibold text-indigo-600 hover:underline">
                                                 Add a reply...
                                             </button>
                                         )}
                                     </div>
                                 </div>
-                            </div>
-                        )) : <p className="text-center text-gray-500">No posts found on this page.</p>}
+                            </article>
+                        )) : <p className="text-center text-slate-500 py-10">No posts found on this page.</p>}
                     </div>
                 )}
                 
-                <div className="flex justify-between items-center mt-8">
-                    {/* ... (Pagination is unchanged) ... */}
-                </div>
+                <footer className="flex justify-between items-center mt-10">
+                    <button
+                        onClick={() => setPage((p) => Math.max(1, p - 1))}
+                        disabled={page === 1}
+                        className="bg-white font-semibold text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed shadow-md transition-colors"
+                    >
+                        &larr; Previous
+                    </button>
+                    <span className="text-slate-600 font-semibold">Page {page}</span>
+                    <button
+                        onClick={() => setPage((p) => p + 1)}
+                        disabled={posts.length === 0 && !isLoading}
+                        className="bg-white font-semibold text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed shadow-md transition-colors"
+                    >
+                        Next &rarr;
+                    </button>
+                </footer>
             </div>
         </div>
     );
