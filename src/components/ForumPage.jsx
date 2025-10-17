@@ -67,7 +67,7 @@ export default function ForumPage({ user, onLogout }) {
         if (result && result.success) {
             setReplyingToPostId(null);
             setReplyContent('');
-            loadPosts(); 
+            loadPosts();
         } else {
             alert("Failed to post reply.");
         }

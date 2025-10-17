@@ -8,7 +8,6 @@ const api = axios.create({
 });
 
 const forumAPI = {
-    // No changes needed for getPosts, register, etc.
     getPosts: async (page = 1) => {
         try {
             const response = await api.get(`forumGetPosts.php?page=${page}`);
@@ -29,19 +28,14 @@ const forumAPI = {
         }
     },
 
-    // --- THIS IS THE CORRECTED FUNCTION ---
     login: async (username, password) => {
         try {
             const body = new URLSearchParams({ username, password });
             const response = await api.post('forumLogin.php', body);
 
-            // **THE FIX:** The server sends a wrapper object.
-            // We need to check for "success: true" inside of it.
             if (response.data && response.data.success === true) {
-                // If successful, return the nested "user" object.
                 return response.data.user;
             } else {
-                // If "success" is false or the structure is wrong, fail the login.
                 console.log("Login failed. Server response:", response.data);
                 return null;
             }
@@ -50,7 +44,6 @@ const forumAPI = {
             return null;
         }
     },
-    // --- END CORRECTION ---
 
     createPost: async (id, post) => {
         try {

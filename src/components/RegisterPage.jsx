@@ -19,8 +19,7 @@ export default function RegisterPage() {
         setIsLoading(true);
         setError('');
         setSuccess('');
-        
-        // **THE FIX: Trim whitespace from inputs**
+
         const trimmedUsername = username.trim();
         const trimmedPassword = password.trim();
 
@@ -39,7 +38,7 @@ export default function RegisterPage() {
         <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4">
             <div className="bg-white shadow-2xl p-8 rounded-xl w-full max-w-sm">
                 <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">Create Account</h2>
-                 <form onSubmit={handleRegister}>
+                <form onSubmit={handleRegister}>
                     <input
                         type="text"
                         placeholder="Username"

@@ -17,7 +17,6 @@ export default function LoginPage({ onLogin }) {
         setIsLoading(true);
         setError('');
 
-        // **THE FIX: Trim whitespace from inputs**
         const trimmedUsername = username.trim();
         const trimmedPassword = password.trim();
 
