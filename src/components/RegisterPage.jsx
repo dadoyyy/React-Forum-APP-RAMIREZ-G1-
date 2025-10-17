@@ -12,18 +12,15 @@ export default function RegisterPage() {
 
     const handleRegister = async (e) => {
         e.preventDefault();
-        if (!username || !password) {
+        if (!username.trim() || !password.trim()) {
             setError("Please fill in all fields.");
             return;
         }
         setIsLoading(true);
         setError('');
         setSuccess('');
-
-        const trimmedUsername = username.trim();
-        const trimmedPassword = password.trim();
-
-        const data = await forumAPI.register(trimmedUsername, trimmedPassword);
+        
+        const data = await forumAPI.register(username.trim(), password.trim());
         setIsLoading(false);
 
         if (data && data.id) {
@@ -35,40 +32,48 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4">
-            <div className="bg-white shadow-2xl p-8 rounded-xl w-full max-w-sm">
-                <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">Create Account</h2>
-                <form onSubmit={handleRegister}>
-                    <input
-                        type="text"
-                        placeholder="Username"
-                        className="border-2 border-gray-200 p-3 w-full mb-4 rounded-lg focus:outline-none focus:border-green-500 transition-colors"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        autoComplete="username"
-                    />
-                    <input
-                        type="password"
-                        placeholder="Password"
-                        className="border-2 border-gray-200 p-3 w-full mb-4 rounded-lg focus:outline-none focus:border-green-500 transition-colors"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        autoComplete="new-password"
-                    />
+        <div className="flex flex-col items-center justify-center min-h-screen bg-slate-100 p-4">
+            <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 sm:p-10">
+                <h2 className="text-4xl font-bold mb-2 text-center text-slate-800">Create Account</h2>
+                <p className="text-center text-slate-500 mb-8">Join the community today!</p>
+                 <form onSubmit={handleRegister}>
+                    <div className="mb-4">
+                        <input
+                            type="text"
+                            placeholder="Choose a username"
+                            className="border-2 border-slate-200 p-4 w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            autoComplete="username"
+                        />
+                    </div>
+                    <div className="mb-6">
+                        <input
+                            type="password"
+                            placeholder="Choose a password"
+                            className="border-2 border-slate-200 p-4 w-full rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="new-password"
+                        />
+                    </div>
                     <button
                         type="submit"
                         disabled={isLoading || success}
-                        className="bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-lg w-full transition-transform transform hover:scale-105 disabled:bg-green-300"
+                        className="bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-bold py-4 rounded-lg w-full transition-transform transform hover:scale-105 disabled:opacity-50 disabled:scale-100"
                     >
-                        {isLoading ? 'Registering...' : 'Register'}
+                        {isLoading ? 'Creating Account...' : 'Sign Up'}
                     </button>
 
                     {error && <p className="text-red-500 text-sm mt-4 text-center">{error}</p>}
                     {success && <p className="text-green-600 text-sm mt-4 text-center">{success}</p>}
                 </form>
-                <Link to="/login" className="text-blue-500 text-sm mt-6 text-center block hover:underline">
-                    Already have an account? Login
-                </Link>
+                <p className="text-center text-sm text-slate-500 mt-8">
+                    Already have an account?{' '}
+                    <Link to="/login" className="font-semibold text-indigo-600 hover:underline">
+                        Sign in
+                    </Link>
+                </p>
             </div>
         </div>
     );
